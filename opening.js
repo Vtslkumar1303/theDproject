@@ -274,7 +274,7 @@
 
   /* Shooting-star countdown and timeline progress for The D Project. */
   const progressStart = new Date('2026-10-29T21:35:00+05:30').getTime();
-  const seasonDeadline = new Date('2026-12-28T02:20:21+05:30').getTime();
+  const seasonDeadline = new Date('2026-12-28T02:21:43+05:30').getTime();
   const progressDuration = seasonDeadline - progressStart;
   const waitingPanel = document.createElement('section');
   waitingPanel.className = 'tdp-waiting-panel';
