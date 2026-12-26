@@ -337,9 +337,7 @@
     .tdp-season-ended .tdp-countdown,.tdp-season-ended .tdp-waiting-note{display:none}
     .tdp-season-ended .tdp-shooting-star{opacity:.62}
     .tdp-season-ended .tdp-star-core,.tdp-season-ended .tdp-star-trail{animation:none}
-    .tdp-season-ended #sealOpenBtn{pointer-events:none!important;opacity:.55;filter:grayscale(.4)}
     .tdp-season-ended #passwordGate{display:none!important}
-    .tdp-season-ended .wax-seal-real{cursor:not-allowed!important}
     @media(max-width:420px){.tdp-waiting-panel{margin-bottom:18px}.tdp-countdown span{min-width:29px}}
     @media(prefers-reduced-motion:reduce){.tdp-star-core,.tdp-star-trail,.tdp-star-sparkle{animation:none!important;opacity:.7}}
   `;
@@ -360,16 +358,15 @@
     const remaining = seasonDeadline - now;
     updateTimelineProgress(now);
     if(remaining <= 0){
+      // Access expiry must never disable the envelope interaction.
+      // Keep the seal available; the countdown may reach zero without locking the letter.
       updateTimelineProgress(seasonDeadline);
       waitingPanel.classList.add('tdp-season-ended');
       card.classList.add('tdp-season-ended');
-      sealOpenBtn.disabled=true;
-      sealOpenBtn.setAttribute('aria-disabled','true');
-      sealOpenBtn.setAttribute('aria-label','Envelope closed');
-      passwordGate.inert=true;
-      passwordGate.hidden=true;
-      passwordGate.setAttribute('aria-hidden','true');
-      clearInterval(waitingTimer);
+      countdownNodes.days.textContent='00';
+      countdownNodes.hours.textContent='00';
+      countdownNodes.minutes.textContent='00';
+      countdownNodes.seconds.textContent='00';
       return;
     }
     const seconds=Math.floor(remaining/1000);
