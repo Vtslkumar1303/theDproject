@@ -78,17 +78,8 @@
   const confessionSheet=document.getElementById('confessionSheet');
   const closeEnvelopeBtn=document.getElementById('closePasswordEnvelopeBtn');
 
-  // Let the opening envelope be seen briefly, then crumple it away automatically.
-  const autoCrumpleTimer=setTimeout(()=>{
-    if(card.classList.contains('password-visible')||card.classList.contains('is-unlocking'))return;
-    card.classList.add('tdp-auto-crumple');
-  },2000);
-  document.getElementById('realEnvelope').addEventListener('animationend',e=>{
-    if(e.target===e.currentTarget&&e.animationName==='tdpEnvelopeCrumple'){
-      card.style.display='none';
-      card.setAttribute('aria-hidden','true');
-    }
-  });
+  // Keep the envelope visible so the visitor can open the seal and enter the password.
+  // The envelope must not auto-crumple or disappear before interaction.
   let focusTimer=null;
   let validationAttempt=0;
   let validating=false;
@@ -283,7 +274,7 @@
 
   /* Shooting-star countdown and timeline progress for The D Project. */
   const progressStart = new Date('2026-10-29T21:35:00+05:30').getTime();
-  const seasonDeadline = new Date('2026-12-28T02:18:00+05:30').getTime();
+  const seasonDeadline = new Date('2026-12-28T02:20:21+05:30').getTime();
   const progressDuration = seasonDeadline - progressStart;
   const waitingPanel = document.createElement('section');
   waitingPanel.className = 'tdp-waiting-panel';
